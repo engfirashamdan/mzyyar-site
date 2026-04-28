@@ -1,0 +1,4 @@
+project_id = "laaoetfluhnnzonlfsab"
+
+[functions.notify-application]
+verify_jwt = false

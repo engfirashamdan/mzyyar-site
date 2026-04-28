@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MZYYAR Design System — Premium B2B Consulting
+   Navy #0A2540 | Teal #1A7F7A | Gold #C9A94C
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Brand */
+    --navy: 211 73% 15%;          /* #0A2540 */
+    --navy-foreground: 0 0% 100%;
+    --teal: 177 65% 30%;          /* #1A7F7A */
+    --teal-foreground: 0 0% 100%;
+    --gold: 44 53% 54%;           /* #C9A94C */
+    --gold-foreground: 211 73% 15%;
+
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --background-soft: 220 14% 96%;   /* #F3F4F6 */
+    --foreground: 0 0% 20%;            /* #333333 */
+    --foreground-muted: 220 9% 46%;    /* #6B7280 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    --primary: 211 73% 15%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 211 73% 15%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 177 65% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 177 65% 30%;
+
+    --radius: 0.375rem;
+
+    /* Elevation & motion */
+    --shadow-sm: 0 1px 2px 0 hsl(211 73% 15% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(211 73% 15% / 0.08);
+    --shadow-lg: 0 18px 40px -12px hsl(211 73% 15% / 0.18);
+    --gradient-navy: linear-gradient(135deg, hsl(211 73% 15%) 0%, hsl(211 73% 22%) 100%);
+    --gradient-teal: linear-gradient(135deg, hsl(177 65% 30%) 0%, hsl(177 60% 38%) 100%);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 211 73% 8%;
+    --foreground: 210 40% 98%;
+    --card: 211 73% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 211 73% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 211 73% 15%;
+    --secondary: 211 40% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 211 40% 18%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 177 65% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 211 40% 22%;
+    --input: 211 40% 22%;
+    --ring: 177 65% 35%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-navy;
+  }
+}
+
+/* Smooth scroll + reduced-motion safety */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.18em] text-teal;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:border-teal/40;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-hover:hover {
+    box-shadow: 0 20px 44px -16px hsl(177 65% 30% / 0.18), var(--shadow-md);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(hsl(0 0% 100% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Animated underline for nav links (premium / subtle) */
+  .nav-underline {
+    @apply relative;
+  }
+  .nav-underline::after {
+    content: "";
+    @apply absolute left-0 -bottom-1 h-[2px] w-full origin-left scale-x-0 bg-teal transition-transform duration-300 ease-out;
+  }
+  .nav-underline:hover::after,
+  .nav-underline[aria-current="page"]::after {
+    @apply scale-x-100;
+  }
+
+  /* Hover lift utility used by cards */
+  .hover-lift {
+    @apply transition-all duration-300 will-change-transform;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px -18px hsl(177 65% 30% / 0.22), 0 6px 16px -8px hsl(211 73% 15% / 0.12);
+    @apply border-teal/40;
+  }
+
+  /* Premium teal glow + lift on key buttons */
+  .btn-glow {
+    @apply transition-all duration-300;
+  }
+  .btn-glow:hover {
+    transform: translateY(-1px) scale(1.015);
+    box-shadow: 0 0 0 1px hsl(177 65% 30% / 0.35), 0 12px 28px -10px hsl(177 65% 30% / 0.45);
+  }
+
+  /* Stagger helpers for hero copy */
+  .stagger-1 { animation-delay: 80ms; }
+  .stagger-2 { animation-delay: 220ms; }
+  .stagger-3 { animation-delay: 380ms; }
+  .stagger-4 { animation-delay: 540ms; }
+}
